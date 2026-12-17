@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Ana 🎄</title>
+<!-- Prototipo de Vaalis para Merry, 16 dic 2026.
+     Edita los textos marcados con [CORCHETES] y las fotos en la sección "Nuestros momentos".
+     Es un solo archivo, sin dependencias: súbelo tal cual a tu servidor y genera el QR con su URL. -->
+<style>
+  :root{--rojo:#8e1f2f;--dorado:#d9a441;--crema:#fff7ea;--verde:#1d4a38;--tinta:#3a2a24}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,'Times New Roman',serif;background:linear-gradient(180deg,#10281f,#1d4a38 55%,#2a5d47);color:var(--crema);min-height:100dvh;overflow-x:hidden}
+  #nieve{position:fixed;inset:0;pointer-events:none;z-index:1}
+  main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:28px 20px 60px;text-align:center}
+  h1{font-size:2.1rem;font-weight:normal;letter-spacing:.02em}
+  h2{font-size:1.45rem;font-weight:normal;color:var(--dorado);margin:44px 0 8px}
+  p{line-height:1.55}
+  .suave{opacity:.85;font-size:.98rem}
+  #arbol{font-size:6.5rem;line-height:1.15;cursor:pointer;filter:grayscale(.85) brightness(.75);transition:filter .8s;user-select:none;-webkit-tap-highlight-color:transparent}
+  #arbol.encendido{filter:none;text-shadow:0 0 34px rgba(217,164,65,.85)}
+  .btn{display:inline-block;margin-top:18px;background:var(--rojo);color:var(--crema);border:1px solid var(--dorado);border-radius:999px;padding:13px 28px;font:inherit;font-size:1.05rem;cursor:pointer}
+  .oculto{display:none}
+  .cartitas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .carta{perspective:700px;height:150px;cursor:pointer}
+  .carta .interior{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+  .carta.volteada .interior{transform:rotateY(180deg)}
+  .cara{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:14px;font-size:.98rem}
+  .frente{background:linear-gradient(145deg,#a5283c,var(--rojo));border:1px solid var(--dorado);font-size:1.7rem}
+  .atras{background:var(--crema);color:var(--tinta);transform:rotateY(180deg)}
+  .foto{background:rgba(255,247,234,.08);border:1px dashed rgba(217,164,65,.7);border-radius:16px;padding:34px 16px;margin-top:16px}
+  .foto img{max-width:100%;border-radius:12px;display:block}
+  .cupon{border:2px dashed var(--dorado);border-radius:16px;padding:16px;margin-top:14px;background:rgba(255,247,234,.06)}
+  .cupon b{color:var(--dorado);font-weight:normal;font-size:1.12rem}
+  #juego{position:relative;height:260px;border:1px solid rgba(217,164,65,.55);border-radius:16px;margin-top:16px;overflow:hidden;background:rgba(0,0,0,.18)}
+  .corazon{position:absolute;font-size:2rem;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+  .carta-final{background:var(--crema);color:var(--tinta);border-radius:18px;padding:26px 22px;margin-top:20px;text-align:left}
+  .carta-final p{margin-bottom:12px}
+  .firma{text-align:right;font-style:italic}
+  footer{margin-top:44px;opacity:.75;font-size:.9rem}
+</style>
+</head>
+<body>
+<canvas id="nieve"></canvas>
+<main>
+  <p class="suave">💌 Tengo algo para ti</p>
+  <h1>Para Ana</h1>
+  <div id="arbol" role="button" aria-label="Encender el arbolito">🎄</div>
+  <p id="pista">Toca el arbolito para encenderlo ✨</p>
+  <button class="btn oculto" id="abrir">Abrir mi regalo 🎁</button>
+
+  <div id="contenido" class="oculto">
+    <h2>Cinco cositas que quiero que sepas</h2>
+    <p class="suave">Toca cada cartita para voltearla.</p>
+    <div class="cartitas">
+      <div class="carta"><div class="interior"><div class="cara frente">🎁</div><div class="cara atras">[Razón 1: algo que admiras de ella]</div></div></div>
+      <div class="carta"><div class="interior"><div class="cara frente">⭐</div><div class="cara atras">[Razón 2: un momento que te hizo reír]</div></div></div>
+      <div class="carta"><div class="interior"><div class="cara frente">🛷</div><div class="cara atras">[Razón 3: algo que hace sin darse cuenta]</div></div></div>
+      <div class="carta"><div class="interior"><div class="cara frente">🔔</div><div class="cara atras">[Razón 4: lo que esperas vivir con ella]</div></div></div>
+      <div class="carta" style="grid-column:1/-1"><div class="interior"><div class="cara frente">❤️</div><div class="cara atras">[Razón 5: la más importante, en tus palabras]</div></div></div>
+    </div>
+
+    <h2>Nuestros momentos</h2>
+    <div class="foto">[Foto 1 de ustedes]<p class="suave">[Frase cortita de ese día]</p></div>
+    <div class="foto">[Foto 2 de ustedes]<p class="suave">[Frase cortita de ese día]</p></div>
+    <div class="foto">[Foto 3 de ustedes]<p class="suave">[Frase cortita de ese día]</p></div>
+
+    <h2>Cupones canjeables</h2>
+    <p class="suave">Sin fecha de vencimiento. Preséntalos cuando quieras.</p>
+    <div class="cupon"><b>Vale por un abrazo largo</b><p class="suave">De esos que no se sueltan rápido.</p></div>
+    <div class="cupon"><b>Vale por una cena</b><p class="suave">[Tú eliges el lugar / yo cocino]</p></div>
+    <div class="cupon"><b>Vale por tu serie favorita</b><p class="suave">Yo pongo las palomitas y no me duermo. Casi.</p></div>
+    <div class="cupon"><b>Vale por un masaje</b><p class="suave">Después de un día pesado de trabajo.</p></div>
+
+    <h2>Un jueguito</h2>
+    <p class="suave">Atrapa 7 corazoncitos y desbloquea tu carta.</p>
+    <div id="juego"></div>
+    <p class="suave" id="marcador" style="margin-top:10px">❤️ 0 / 7</p>
+
+    <div id="final" class="oculto">
+      <h2>Tu carta</h2>
+      <div class="carta-final">
+        <p>Ana:</p>
+        <p>[Aquí va tu carta, mi ángel. La escribimos juntos si quieres: qué significa ella para ti este año, un recuerdo favorito y lo que deseas para ustedes.]</p>
+        <p>[Cierre con invitación: una cita, una pista del regalo físico, o simplemente "Feliz Navidad".]</p>
+        <p class="firma">— Merry 🎄</p>
+      </div>
+    </div>
+  </div>
+  <footer>Hecho con cariño, escaneado con una sonrisa.</footer>
+</main>
+<script>
+  // Nieve suave
+  const c=document.getElementById('nieve'),x=c.getContext('2d');let copos=[];
+  function tamaño(){c.width=innerWidth;c.height=innerHeight;
+    copos=Array.from({length:90},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:1+Math.random()*2.4,v:.35+Math.random()*.8,d:Math.random()*6.28}));}
+  tamaño();addEventListener('resize',tamaño);
+  (function nevar(){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.85)';
+    for(const f of copos){f.y+=f.v;f.d+=.008;f.x+=Math.sin(f.d)*.4;
+      if(f.y>c.height){f.y=-4;f.x=Math.random()*c.width}
+      x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fill();}
+    requestAnimationFrame(nevar);})();
+
+  // Arbolito que se enciende
+  const arbol=document.getElementById('arbol');
+  arbol.addEventListener('click',()=>{
+    arbol.classList.add('encendido');
+    document.getElementById('pista').textContent='¡Ya se encendió! Ahora sí…';
+    document.getElementById('abrir').classList.remove('oculto');
+  });
+  document.getElementById('abrir').addEventListener('click',e=>{
+    document.getElementById('contenido').classList.remove('oculto');
+    e.target.remove();
+    document.getElementById('contenido').scrollIntoView({behavior:'smooth'});
+    lanzarCorazones();
+  });
+
+  // Cartitas que se voltean
+  document.querySelectorAll('.carta').forEach(k=>k.addEventListener('click',()=>k.classList.toggle('volteada')));
+
+  // Mini juego: atrapar corazoncitos
+  const juego=document.getElementById('juego'),marcador=document.getElementById('marcador');
+  let puntos=0,meta=7,activo=false;
+  function lanzarCorazones(){
+    if(activo)return;activo=true;
+    const crear=()=>{
+      if(puntos>=meta)return;
+      const h=document.createElement('div');
+      h.className='corazon';h.textContent=['❤️','💛','💖'][Math.floor(Math.random()*3)];
+      h.style.left=(6+Math.random()*84)+'%';h.style.top='-40px';
+      juego.appendChild(h);
+      let y=-40;const v=1.4+Math.random()*1.6;
+      const caer=setInterval(()=>{y+=v;h.style.top=y+'px';
+        if(y>juego.clientHeight){clearInterval(caer);h.remove();}},16);
+      h.addEventListener('pointerdown',()=>{clearInterval(caer);h.remove();puntos++;
+        marcador.textContent='❤️ '+puntos+' / '+meta;
+        if(puntos>=meta){marcador.textContent='¡Lo lograste! Tu carta está abajo 💌';
+          const f=document.getElementById('final');f.classList.remove('oculto');
+          f.scrollIntoView({behavior:'smooth'});}});
+      setTimeout(crear,650+Math.random()*700);
+    };
+    crear();
+  }
+</script>
+</body>
+</html>
